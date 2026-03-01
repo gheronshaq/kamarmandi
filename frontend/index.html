@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert PDF to Word and Word to PDF easily">
+  <title>kamarmandi - PDF ↔ Word</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&display=swap" 
+rel="stylesheet">
+</head>
+<body>
+  
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="container">
+      <h1 class="header__title">KAMARMANDI</h1>
+      <p class="header__subtitle">PDF ke word dan word ke PDF yang idenya dipikirkan di kamar mandi </p>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+    
+    <!-- Converter Card -->
+    <div class="converter-card">
+      
+      <!-- Conversion Type Selector -->
+      <div class="conversion-selector">
+        <div class="conversion-option active" data-conversion="pdf-to-word">
+          <div class="conversion-option__icon">📄→📝</div>
+          <div class="conversion-option__label">PDF to Word</div>
+        </div>
+        <div class="conversion-option" data-conversion="word-to-pdf">
+          <div class="conversion-option__icon">📝→📄</div>
+          <div class="conversion-option__label">Word to PDF</div>
+        </div>
+      </div>
+
+      <!-- Upload Area -->
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-area__icon">📁</div>
+        <div class="upload-area__text">Drag & drop your file here</div>
+        <div class="upload-area__subtext">or click to browse</div>
+        <input type="file" class="upload-area__input" id="fileInput" accept=".pdf,.docx,.doc">
+      </div>
+
+      <!-- File Info (Hidden by default) -->
+      <div class="file-info" id="fileInfo">
+        <div class="file-info__icon">📄</div>
+        <div class="file-info__details">
+          <div class="file-info__name" id="fileName">No file selected</div>
+          <div class="file-info__size" id="fileSize">0 KB</div>
+        </div>
+        <button class="file-info__remove" id="removeFile">✕</button>
+      </div>
+
+      <!-- Convert Button -->
+      <button class="convert-button" id="convertButton" disabled>
+        convert now!
+      </button>
+
+      <!-- Progress Indicator (Hidden by default) -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Converting...</div>
+      </div>
+
+      <!-- Result Section (Hidden by default) -->
+      <div class="result-section" id="resultSection">
+        <div class="result-section__icon">✅</div>
+        <div class="result-section__message">Conversion successful!</div>
+        <button class="download-button" id="downloadButton">Download File</button>
+      </div>
+
+      <!-- Error Message (Hidden by default) -->
+      <div class="error-message" id="errorMessage">
+        An error occurred during conversion. Please try again.
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>Kamarmandi - learning project</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script src="js/ui.js"></script>
+  <script src="js/fileHandler.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

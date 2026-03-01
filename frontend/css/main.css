@@ -1,0 +1,345 @@
+/**
+ * ============================================
+ * MAIN COMPONENT STYLES
+ * ============================================
+ * 
+ * All component-specific styles for the file converter
+ */
+
+/* ==================== LAYOUT ==================== */
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/* ==================== HEADER ==================== */
+
+.header {
+  text-align: center;
+  padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+}
+
+.header__title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.header__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-normal);
+}
+
+/* ==================== CONVERTER CARD ==================== */
+
+.converter-card {
+  background: transparent;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-2xl);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==================== CONVERSION TYPE SELECTOR ==================== */
+
+.conversion-selector {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.conversion-option {
+  flex: 1;
+  padding: var(--spacing-md);
+  border: var(--border-width-thick) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: center;
+  color: #364d53
+}
+
+.conversion-option:hover {
+  border-color: #364d53;
+  background: #5b818b;
+}
+
+.conversion-option.active {
+  border-color: #364d53;
+  background: #5b818b;
+  color: #364d53;
+}
+
+.conversion-option__icon {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-sm);
+}
+
+.conversion-option__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: #364d53;
+}
+
+.conversion-option__label:hover{
+  color: #364d53;
+}
+
+.conversion-option__label.active{
+  color: #364d53;
+}
+
+/* ==================== UPLOAD AREA ==================== */
+
+.upload-area {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-3xl) var(--spacing-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  background: #5b818b;
+  margin-bottom: var(--spacing-xl);
+}
+
+.upload-area:hover {
+  border-color: #364d53;
+  background: transparent;
+}
+
+.upload-area.drag-over {
+  border-color: #364d53;
+  background: transparent;
+  transform: scale(1.02);
+}
+
+.upload-area__icon {
+  font-size: 3rem;
+  color: #dbdbdb;
+  margin-bottom: var(--spacing-md);
+}
+
+.upload-area__text {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: #dbdbdb;
+  margin-bottom: var(--spacing-xs);
+}
+
+.upload-area__subtext {
+  font-size: var(--font-size-sm);
+  color: #dbdbdb;
+}
+
+.upload-area__input {
+  display: none;
+}
+
+/* ==================== FILE INFO ==================== */
+
+.file-info {
+  display: none;
+  background: var(--color-background);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.file-info.visible {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.file-info__icon {
+  font-size: var(--font-size-2xl);
+  color: var(--color-primary);
+}
+
+.file-info__details {
+  flex: 1;
+}
+
+.file-info__name {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.file-info__size {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.file-info__remove {
+  padding: var(--spacing-xs);
+  color: var(--color-error);
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.file-info__remove:hover {
+  opacity: 0.7;
+}
+
+/* ==================== CONVERT BUTTON ==================== */
+
+.convert-button {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: #dbdbdb;
+  color: #364d53;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+
+.convert-button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.convert-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.convert-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==================== PROGRESS INDICATOR ==================== */
+
+.progress-container {
+  display: none;
+  margin-top: var(--spacing-lg);
+}
+
+.progress-container.visible {
+  display: block;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--color-border);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: var(--border-radius-full);
+  transition: width var(--transition-base);
+  width: 0%;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ==================== RESULT SECTION ==================== */
+
+.result-section {
+  display: none;
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: rgba(16, 185, 129, 0.1);
+  border: var(--border-width) solid var(--color-success);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+}
+
+.result-section.visible {
+  display: block;
+}
+
+.result-section__icon {
+  font-size: 3rem;
+  color: var(--color-success);
+  margin-bottom: var(--spacing-md);
+}
+
+.result-section__message {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.download-button {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--color-success);
+  color: white;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+
+.download-button:hover {
+  background: #059669;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* ==================== ERROR MESSAGE ==================== */
+
+.error-message {
+  display: none;
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: rgba(239, 68, 68, 0.1);
+  border: var(--border-width) solid var(--color-error);
+  border-radius: var(--border-radius-md);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* ==================== FOOTER ==================== */
+
+.footer {
+  
+  text-align: center;
+  padding: var(--spacing-lg) 0;
+  color: whitesmoke;
+  font-size: var(--font-size-sm);
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .header__title {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .converter-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .conversion-selector {
+    flex-direction: column;
+  }
+  
+  .upload-area {
+    padding: var(--spacing-xl);
+  }
+}
