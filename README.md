@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # File Converter - Quick Start Guide
 
 ## 🚀 Getting Started in 5 Minutes
@@ -281,3 +282,7 @@ Remember: This is a learning project. Take your time, understand each concept, a
 **Start with**: [FRONTEND_GUIDE.md](./FRONTEND_GUIDE.md)
 
 Happy coding! 🚀
+=======
+# kamarmandi
+pdf and word converter
+>>>>>>> 5272000dabc01c38493363447c9160d4c24e12d4
